@@ -155,6 +155,7 @@ function draw(now=performance.now()){ctx.clearRect(0,0,W,H);ctx.fillStyle='#b8d3
  let a=iso(250,230),b=iso(470,260),d=iso(670,400);
  ctx.lineCap='round';ctx.lineWidth=24;ctx.strokeStyle='#d8c18e';ctx.beginPath();ctx.moveTo(a.x,a.y+15);ctx.lineTo(b.x,b.y+10);ctx.lineTo(d.x,d.y+10);ctx.stroke();
  for(let i=0;i<9;i++)drawTree(80+i*88,70+(i%3)*38);
+ Object.values(stations).sort((u,v)=>u.x+u.y-v.x-v.y).forEach(drawBuilding);
  // eggs around coop
  eggs.forEach(e=>{
    let p=iso(e.x,e.y),scale=0.15+0.85*(1-Math.pow(1-e.pop,3));
@@ -163,7 +164,6 @@ function draw(now=performance.now()){ctx.clearRect(0,0,W,H);ctx.fillStyle='#b8d3
    ellipse(0,0,5,7,'#fff8e9');ellipse(-1,-2,2.2,3.2,'#ffffff');
    ctx.restore();
  });
- Object.values(stations).sort((u,v)=>u.x+u.y-v.x-v.y).forEach(drawBuilding);
  // Hühner bewegen sich lebendig im eingezäunten Auslauf beim Stall.
  flock.forEach(drawChicken);
  // customers
@@ -234,9 +234,9 @@ function update(now){let dt=Math.min((now-last)/1000,.05);last=now;
    if(before!==after)stationCooldown=0.9;
  }
  eggTimer+=dt;
- if(eggTimer>Math.max(8,24-(hens-1)*1.2)){
+ if(eggTimer>1){
    eggTimer=0;
-   const ex=246+(Math.random()*34-17), ey=244+(Math.random()*24-12);
+   const ex=285+(Math.random()*20-10), ey=278+(Math.random()*16-8);
    eggs.push({x:ex,y:ey,pop:0,age:0});
    looseEggs++;eggLayPulse=1;ui();
  }
